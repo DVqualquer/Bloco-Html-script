@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Guia Completo: Script HTML</title>
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.css" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .dark-mode {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    .light-mode {
+      background-color: #fdfdfd;
+      color: #222;
+    }
+
+    #themeToggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background-color 0.3s;
+      z-index: 1000;
+    }
+
+    #themeToggle:hover {
+      background-color: #45a049;
+    }
+
+    h1, h2 {
+      border-left: 5px solid #4CAF50;
+      padding-left: 10px;
+      margin-top: 40px;
+    }
+
+    .divider {
+      border-bottom: 2px solid #ccc;
+      margin: 30px 0;
+      border-radius: 2px;
+    }
+
+    .step {
+      background-color: rgba(240, 240, 240, 0.8);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      transition: background-color 0.3s;
+    }
+
+    .dark-mode .step {
+      background-color: rgba(30, 30, 30, 0.9);
+    }
+
+    #editor-section {
+      margin-top: 50px;
+      padding: 20px;
+      background-color: #1e1e1e;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      color: white;
+    }
+
+    textarea#htmlInput {
+      width: 100%;
+      height: 200px;
+      font-family: monospace;
+      font-size: 15px;
+      padding: 15px;
+      background-color: #2d2d2d;
+      color: #f8f8f2;
+      border: none;
+      border-radius: 10px;
+      resize: vertical;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    pre code {
+      display: block;
+      padding: 15px;
+      background-color: #2d2d2d;
+      border-radius: 10px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+    }
+
+    .valid {
+      color: lightgreen;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .invalid {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      #themeToggle {
+        top: 10px;
+        right: 10px;
+        padding: 10px 15px;
+      }
+    }
+  </style>
+</head>
+<body class="light-mode">
+  <button id="themeToggle">Modo: Escuro</button>
+
+  <h1>Guia Visual e Interativo: Como Funciona um Script HTML</h1>
+
+  <div class="step">
+    <h2>Passo 1: Estrutura Básica do HTML</h2>
+    <p>
+      Todo arquivo HTML começa com <code>&lt;!DOCTYPE html&gt;</code>, seguido pelas tags <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> e <code>&lt;body&gt;</code>. Dentro dessas estruturas, você define o conteúdo e a aparência da sua página.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="step">
+    <h2>Passo 2: Cabeçalho com Meta e Estilo</h2>
+    <p>
+      O <code>&lt;head&gt;</code> contém elementos como <code>&lt;meta charset="UTF-8"&gt;</code>, <code>&lt;title&gt;</code>, links para folhas de estilo (CSS) e outras configurações que ajudam o navegador a entender e montar a página corretamente.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="step">
+    <h2>Passo 3: Corpo Visível da Página</h2>
+    <p>
+      No <code>&lt;body&gt;</code> você escreve o conteúdo que será exibido: textos, imagens, botões, caixas, links e mais. Tudo que o usuário verá e interagirá estará aqui.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="step">
+    <h2>Passo 4: Interatividade com JavaScript</h2>
+    <p>
+      Com JavaScript, você adiciona comportamento dinâmico: responder a cliques, mudar estilos, validar formulários, criar animações, etc. No nosso caso, usamos para alternar o tema escuro e claro da página com um clique.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="step">
+    <h2>Passo 5: Bloco de Notas Interativo com Validação</h2>
+    <p>
+      Ao final da página temos um bloco de notas onde você pode digitar HTML. O conteúdo aparece com cores (sintaxe) como num editor profissional. Além disso, o sistema verifica se o HTML básico está presente e exibe se está correto.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div id="editor-section">
+    <h2>Editor de Código HTML</h2>
+    <textarea id="htmlInput" placeholder="Digite seu código HTML aqui..."></textarea>
+    <div id="validationMsg"></div>
+    <pre><code id="highlighted" class="language-html"></code></pre>
+  </div>
+
+  <!-- PrismJS para highlight -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <script>
+    const themeBtn = document.getElementById("themeToggle");
+    const body = document.body;
+    const input = document.getElementById("htmlInput");
+    const validationMsg = document.getElementById("validationMsg");
+    const highlighted = document.getElementById("highlighted");
+
+    themeBtn.addEventListener("click", () => {
+      body.classList.toggle("dark-mode");
+      body.classList.toggle("light-mode");
+      themeBtn.textContent = body.classList.contains("dark-mode") ? "Modo: Claro" : "Modo: Escuro";
+    });
+
+    input.addEventListener("input", () => {
+      const code = input.value;
+      const isValid = /<html.*?>[\s\S]*<head>[\s\S]*<\/head>[\s\S]*<body>[\s\S]*<\/body>[\s\S]*<\/html>/i.test(code);
+
+      if (code.trim() === "") {
+        validationMsg.textContent = "";
+      } else if (isValid) {
+        validationMsg.textContent = "✔ Código HTML aparentemente correto!";
+        validationMsg.className = "valid";
+      } else {
+        validationMsg.textContent = "✘ Verifique se seu código possui <html>, <head> e <body> corretamente.";
+        validationMsg.className = "invalid";
+      }
+
+      highlighted.textContent = code;
+      Prism.highlightElement(highlighted);
+    });
+  </script>
+</body>
+</html>
